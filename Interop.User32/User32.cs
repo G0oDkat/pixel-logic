@@ -5,7 +5,7 @@
     using System.Runtime.InteropServices;
 
     [SuppressMessage("ReSharper", "InconsistentNaming")]
-    public static class User32
+    public static partial class User32
     {
         private const string LibraryName = "user32.dll";
 
@@ -36,26 +36,26 @@
         public const uint CF_UNICODETEXT = 13u;
         public const uint CF_WAVE = 12u;
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
+        [LibraryImport(LibraryName, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool OpenClipboard(IntPtr hWndNewOwner);
+        public static partial bool OpenClipboard(IntPtr hWndNewOwner);
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
+        [LibraryImport(LibraryName, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool CloseClipboard();
+        public static partial bool CloseClipboard();
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
+        [LibraryImport(LibraryName, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool EmptyClipboard();
+        public static partial bool EmptyClipboard();
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
+        [LibraryImport(LibraryName, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool IsClipboardFormatAvailable(uint format);
+        public static partial bool IsClipboardFormatAvailable(uint format);
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
-        public static extern IntPtr GetClipboardData(uint uFormat);
+        [LibraryImport(LibraryName, SetLastError = true)]
+        public static partial IntPtr GetClipboardData(uint uFormat);
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
-        public static extern IntPtr SetClipboardData(uint uFormat, IntPtr hMem);
+        [LibraryImport(LibraryName, SetLastError = true)]
+        public static partial IntPtr SetClipboardData(uint uFormat, IntPtr hMem);
     }
 }

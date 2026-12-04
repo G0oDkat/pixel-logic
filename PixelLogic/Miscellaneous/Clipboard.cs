@@ -189,7 +189,7 @@ internal static class Clipboard
     {
         byte[] content = GetContent(ClipboardFormat.UNICODETEXT);
 
-        Span<char> span = MemoryMarshal.Cast<byte, char>(content);
+        ReadOnlySpan<char> span = MemoryMarshal.Cast<byte, char>(content);
 
         return new string(span.Slice(0, span.Length - 1));
     }
@@ -198,7 +198,7 @@ internal static class Clipboard
     {
         if (TryGetContent(ClipboardFormat.UNICODETEXT, out byte[] content))
         {
-            Span<char> span = MemoryMarshal.Cast<byte, char>(content);
+            ReadOnlySpan<char> span = MemoryMarshal.Cast<byte, char>(content);
 
             text = new string(span.Slice(0, span.Length - 1));
 
@@ -216,7 +216,7 @@ internal static class Clipboard
     {
         using (var stream = new MemoryStream())
         {
-            image.Save(stream, new DibEncoder());
+            DibCodec.Encode(image, stream);
 
             SetContent<byte>(ClipboardFormat.DIB, stream.GetBuffer().AsSpan(0, (int)stream.Length));
         }
@@ -226,14 +226,14 @@ internal static class Clipboard
     {
         byte[] content = GetContent(ClipboardFormat.DIB);
 
-        return SixLabors.ImageSharp.Image.Load<T>(content, new DibDecoder());
+        return DibCodec.Decode<T>(content);
     }
         
     public static bool TryGetImage<T>(out SixLabors.ImageSharp.Image<T> image) where T : unmanaged, IPixel<T>
     {
         if (TryGetContent(ClipboardFormat.DIB, out byte[] content))
         {
-            image = SixLabors.ImageSharp.Image.Load<T>(content, new DibDecoder());
+            image = DibCodec.Decode<T>(content);
             return true;
         }
 

@@ -5,7 +5,7 @@
     using System.Runtime.InteropServices;
 
     [SuppressMessage("ReSharper", "InconsistentNaming")]
-    public static class Comdlg32
+    public static partial class Comdlg32
     {
         private const string LibraryName = "comdlg32.dll";
 
@@ -37,14 +37,14 @@
         public const uint OFN_SHAREAWARE = 0x00004000;
         public const uint OFN_SHOWHELP = 0x00000010;
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = false)]
+        [LibraryImport(LibraryName, SetLastError = false)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool GetSaveFileNameW(ref LPOPENFILENAMEW Arg1);
+        public static partial bool GetSaveFileNameW(ref LPOPENFILENAMEW arg);
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = false)]
-        public static extern uint CommDlgExtendedError();
+        [LibraryImport(LibraryName, SetLastError = false)]
+        public static partial uint CommDlgExtendedError();
 
-        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        [StructLayout(LayoutKind.Sequential)]
         public struct LPOPENFILENAMEW
         {
             public uint lStructSize;
@@ -53,11 +53,9 @@
 
             public IntPtr hInstance;
 
-            [MarshalAs(UnmanagedType.LPWStr)]
-            public string lpstrFilter;
+            public IntPtr lpstrFilter;
 
-            [MarshalAs(UnmanagedType.LPWStr)]
-            public string lpstrCustomFilter;
+            public IntPtr lpstrCustomFilter;
 
             public uint nMaxCustFilter;
 
@@ -67,16 +65,13 @@
 
             public uint nMaxFile;
 
-            [MarshalAs(UnmanagedType.LPWStr)]
-            public string lpstrFileTitle;
+            public IntPtr lpstrFileTitle;
 
             public uint nMaxFileTitle;
 
-            [MarshalAs(UnmanagedType.LPWStr)]
-            public string lpstrInitialDir;
+            public IntPtr lpstrInitialDir;
 
-            [MarshalAs(UnmanagedType.LPWStr)]
-            public string lpstrTitle;
+            public IntPtr lpstrTitle;
 
             public uint Flags;
 
@@ -84,15 +79,13 @@
 
             public ushort nFileExtension;
 
-            [MarshalAs(UnmanagedType.LPWStr)]
-            public string lpstrDefExt;
+            public IntPtr lpstrDefExt;
 
             public IntPtr lCustData;
 
             public IntPtr lpfnHook;
 
-            [MarshalAs(UnmanagedType.LPWStr)]
-            public string lpTemplateName;
+            public IntPtr lpTemplateName;
 
             //public IntPtr lpEditInfo;
 

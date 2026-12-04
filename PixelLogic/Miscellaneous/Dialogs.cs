@@ -1,13 +1,12 @@
 ﻿namespace GOoDkat.PixelLogic.Miscellaneous;
 
 using System;
-using System.Runtime.InteropServices;
 using System.Text;
 using Interop.Comdlg32;
 
 internal static class Dialogs
 {
-    public static bool OpenSaveFileDialog(SaveFileDialogOptions options, out string fileName)
+    public static unsafe bool OpenSaveFileDialog(SaveFileDialogOptions options, out string fileName)
     {
         if (options == null)
             throw new ArgumentNullException(nameof(options));
@@ -37,37 +36,20 @@ internal static class Dialogs
 
         options.FileName?.CopyTo(0, buffer, 0, Math.Min(options.FileName.Length, 1024));
 
-        GCHandle handle = GCHandle.Alloc(buffer, GCHandleType.Pinned);
-
-        try
+        // Pinned .NET strings are NUL-terminated, which also supplies the final
+        // double-NUL the filter list needs. A null string pins to a null pointer.
+        fixed (char* pFilter = lpstrFilter)
+        fixed (char* pDefExt = options.DefaultExtension)
+        fixed (char* pFile = buffer)
         {
             var arg = new Comdlg32.LPOPENFILENAMEW
             {
-                lStructSize = (uint)Marshal.SizeOf<Comdlg32.LPOPENFILENAMEW>(),
-                hwndOwner = IntPtr.Zero,
-                hInstance = IntPtr.Zero,
-                lpstrFilter = lpstrFilter,
-                lpstrCustomFilter = null,
-                nMaxCustFilter = 0,
-                nFilterIndex = 0,
-                lpstrFile = handle.AddrOfPinnedObject(),
-                nMaxFile = 1024,
-                lpstrFileTitle = null,
-                nMaxFileTitle = 0,
-                lpstrInitialDir = null,
-                lpstrTitle = null,
+                lStructSize = (uint)sizeof(Comdlg32.LPOPENFILENAMEW),
+                lpstrFilter = (IntPtr)pFilter,
+                lpstrFile = (IntPtr)pFile,
+                nMaxFile = (uint)buffer.Length,
                 Flags = Comdlg32.OFN_PATHMUSTEXIST | Comdlg32.OFN_OVERWRITEPROMPT,
-                nFileOffset = 0,
-                nFileExtension = 0,
-                lpstrDefExt = options.DefaultExtension,
-                lCustData = IntPtr.Zero,
-                lpfnHook = IntPtr.Zero,
-                lpTemplateName = null,
-                //lpEditInfo = IntPtr.Zero,
-                //lpstrPrompt = null,
-                pvReserved = IntPtr.Zero,
-                dwReserved = 0,
-                FlagsEx = 0
+                lpstrDefExt = (IntPtr)pDefExt
             };
 
             if (Comdlg32.GetSaveFileNameW(ref arg))
@@ -76,14 +58,7 @@ internal static class Dialogs
                 return true;
             }
         }
-        finally
-        {
-            if (handle.IsAllocated)
-            {
-                handle.Free();
-            }
-        }
-            
+
         //uint error = Comdlg32.CommDlgExtendedError();
 
         fileName = null;

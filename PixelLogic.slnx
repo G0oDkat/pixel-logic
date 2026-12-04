@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Interop.Comdlg32/Interop.Comdlg32.csproj" />
+  <Project Path="Interop.Kernel32/Interop.Kernel32.csproj" />
+  <Project Path="Interop.Shell32/Interop.Shell32.csproj" />
+  <Project Path="Interop.User32/Interop.User32.csproj" />
+  <Project Path="PixelLogic/PixelLogic.csproj" />
+</Solution>

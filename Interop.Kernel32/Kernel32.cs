@@ -5,7 +5,7 @@
     using System.Runtime.InteropServices;
 
     [SuppressMessage("ReSharper", "InconsistentNaming")]
-    public static class Kernel32
+    public static partial class Kernel32
     {
         private const string LibraryName = "kernel32.dll";
 
@@ -14,23 +14,23 @@
         public const uint GMEM_MOVEABLE = 0x0002u;
         public const uint GPTR = 0x0040u;
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
-        public static extern IntPtr GlobalAlloc(uint uFlags, UIntPtr dwBytes);
+        [LibraryImport(LibraryName, SetLastError = true)]
+        public static partial IntPtr GlobalAlloc(uint uFlags, UIntPtr dwBytes);
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
-        public static extern IntPtr GlobalFree(IntPtr hMem);
+        [LibraryImport(LibraryName, SetLastError = true)]
+        public static partial IntPtr GlobalFree(IntPtr hMem);
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
-        public static extern IntPtr GlobalLock(IntPtr hMem);
+        [LibraryImport(LibraryName, SetLastError = true)]
+        public static partial IntPtr GlobalLock(IntPtr hMem);
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
+        [LibraryImport(LibraryName, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        public static extern bool GlobalUnlock(IntPtr hMem);
+        public static partial bool GlobalUnlock(IntPtr hMem);
 
-        [DllImport(LibraryName, ExactSpelling = true, SetLastError = true)]
-        public static extern UIntPtr GlobalSize(IntPtr hMem);
+        [LibraryImport(LibraryName, SetLastError = true)]
+        public static partial UIntPtr GlobalSize(IntPtr hMem);
 
-        [DllImport(LibraryName, EntryPoint = "RtlCopyMemory", ExactSpelling = true, SetLastError = false)]
-        public static extern void CopyMemory(IntPtr Destination, IntPtr Source, UIntPtr Length);
+        [LibraryImport(LibraryName, EntryPoint = "RtlCopyMemory", SetLastError = false)]
+        public static partial void CopyMemory(IntPtr Destination, IntPtr Source, UIntPtr Length);
     }
 }

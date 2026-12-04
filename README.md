@@ -19,7 +19,7 @@ You can find a small collection of samples under [PixelLogic/Samples](https://gi
 
 ## Metastability
 
-This simulator does not mitigate the effects of metastability. You need to design your circuit appropriately to prevent it from entering a metastable state. Often circuits have to start in a specific state to not become metastable. You can either add some reset logic to them or add an alpha channel to your image to encode the inital state. A wire with an alpha value between 0 and 127 is inactive and wire with an alpha value between 128 and 256 is active. You can find out more about metastability [here](https://en.wikipedia.org/wiki/Metastability_(electronics))
+This simulator does not mitigate the effects of metastability. You need to design your circuit appropriately to prevent it from entering a metastable state. Often circuits have to start in a specific state to not become metastable. You can either add some reset logic to them or add an alpha channel to your image to encode the inital state. A wire with an alpha value between 0 and 127 is inactive and wire with an alpha value between 128 and 255 is active. You can find out more about metastability [here](https://en.wikipedia.org/wiki/Metastability_(electronics))
 
 
 ## Inspiration
@@ -28,3 +28,7 @@ This simulator does not mitigate the effects of metastability. You need to desig
 * [Minecraft Redstone](https://minecraft.gamepedia.com/Mechanics/Redstone/Circuit)
 * [Wired Logic](https://github.com/martinkirsche/wired-logic)
 * [Bitmap Logic Simulator](https://realhet.wordpress.com/2015/09/02/bitmap-logic-simulator/)
+
+## Third-party licenses
+
+* [SixLabors.ImageSharp](https://github.com/SixLabors/ImageSharp) is used under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), as granted by the [Six Labors Split License](https://github.com/SixLabors/ImageSharp/blob/main/LICENSE) for open-source software.

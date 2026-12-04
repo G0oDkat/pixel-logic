@@ -2,7 +2,7 @@
 
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net6.0</TargetFramework>
+		<TargetFramework>net10.0-windows</TargetFramework>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 		<AllowUnsafeBlocks>True</AllowUnsafeBlocks>
 		<ApplicationIcon>Logo.ico</ApplicationIcon>
@@ -27,11 +27,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Serilog" Version="2.10.0" />
-		<PackageReference Include="Serilog.Sinks.Debug" Version="2.0.0" />
+		<PackageReference Include="Serilog" Version="4.4.2" />
+		<PackageReference Include="Serilog.Sinks.Debug" Version="3.0.1" />
+		<PackageReference Include="SharpDX" Version="4.2.0" />
+		<PackageReference Include="SharpDX.Direct2D1" Version="4.2.0" />
+		<PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />
+		<!-- Keep 4.0.1: WinApi.DxUtils 4.0.0 binds to Visual.set_Content(ComObject), which 4.2.0 changed (MissingMethodException at startup). -->
+		<PackageReference Include="SharpDX.DirectComposition" Version="4.0.1" />
+		<PackageReference Include="SharpDX.DXGI" Version="4.2.0" />
 		<PackageReference Include="SharpDX.Mathematics" Version="4.2.0" />
-		<PackageReference Include="SixLabors.ImageSharp" Version="2.1.0" />
-		<PackageReference Include="System.Drawing.Common" Version="6.0.0" />
+		<PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+		<PackageReference Include="System.Drawing.Common" Version="11.0.0" />
 		<PackageReference Include="WinApi" Version="4.0.0" />
 		<PackageReference Include="WinApi.DxUtils" Version="4.0.0" />
 	</ItemGroup>
@@ -43,7 +49,17 @@
 		<ProjectReference Include="..\Interop.User32\Interop.User32.csproj" />
 	</ItemGroup>
 
+	<!-- SharpDX creates its wrapper objects through Activator.CreateInstance (CppObject.FromPointer<T>).
+	     Keep these assemblies whole so trimming / NativeAOT don't remove the constructors it needs. -->
 	<ItemGroup>
-	  <Folder Include="Properties\PublishProfiles\" />
+		<TrimmerRootAssembly Include="SharpDX" />
+		<TrimmerRootAssembly Include="SharpDX.Direct2D1" />
+		<TrimmerRootAssembly Include="SharpDX.Direct3D11" />
+		<TrimmerRootAssembly Include="SharpDX.DXGI" />
+		<TrimmerRootAssembly Include="SharpDX.DirectComposition" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Properties\PublishProfiles\" />
 	</ItemGroup>
 </Project>

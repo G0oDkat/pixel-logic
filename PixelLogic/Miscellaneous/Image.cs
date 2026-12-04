@@ -42,7 +42,7 @@ internal class Image
 
     public Image<Bgra32> ToImageSharp()
     {
-        return SixLabors.ImageSharp.Image.LoadPixelData(data, Width, Height);
+        return SixLabors.ImageSharp.Image.LoadPixelData<Bgra32>(data, Width, Height);
     }
 
     public void CopyToBitmap(Bitmap1 bitmap)
